@@ -57,6 +57,17 @@ npm run preview
 
 ## Deploy from GitHub
 
+The repository includes a GitHub Actions workflow that builds and publishes the
+app to GitHub Pages after every push to `main`.
+
+1. Open **Settings → Pages** in the GitHub repository and select **GitHub
+   Actions** as the source.
+2. Open **Settings → Secrets and variables → Actions → Variables** and add:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+3. Push to `main` or run **Actions → Build and deploy → Run workflow**.
+4. Use the published GitHub Pages URL in the Supabase Auth redirect allowlist.
+
 Import this private repository into Vercel (or another static Vite host), set
 `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in its project environment, and
 deploy. Apply the same production URL in Supabase Auth's redirect allowlist.
