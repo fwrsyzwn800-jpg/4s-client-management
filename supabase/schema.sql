@@ -27,6 +27,9 @@ create table if not exists public.clients (
   updated_at timestamptz not null default now()
 );
 
+alter table public.clients
+  add column if not exists cancels integer not null default 0;
+
 create index if not exists clients_owner_updated_idx
   on public.clients (owner_id, updated_at desc);
 create index if not exists clients_owner_phone_idx
