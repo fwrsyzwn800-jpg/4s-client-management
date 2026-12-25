@@ -20,6 +20,9 @@ No sample customer records are included.
 
 1. Create a Supabase project and open its SQL Editor.
 2. Run [`supabase/schema.sql`](supabase/schema.sql).
+   If you already created `public.clients` before the behavior field was added,
+   run [`supabase/migrations/20261225_add_clients_behavior.sql`](supabase/migrations/20261225_add_clients_behavior.sql)
+   instead to update that existing table without removing its records.
 3. In **Authentication → Providers**, enable email/password sign-in. Disable
    public sign-ups; create or invite staff accounts from the Supabase dashboard.
 4. Approve each account by running this in the SQL Editor, replacing the email:
